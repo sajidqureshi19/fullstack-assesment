@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: codebase/rdicidr-0.1.0 
+        working-directory: codebase/rdicidr-0.1.0
 
 
     steps:
@@ -22,8 +22,9 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: 15
-        
+
     - run: npm install
+    - run: npm install --save-dev prettier
     - run: npm run lint
     - run: npm run prettier
     - run: CI=true npm run test
